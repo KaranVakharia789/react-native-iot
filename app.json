@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "IoTApp",
-    "slug": "IoTApp",
+    "slug": "esp32",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,10 +15,35 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT"
+      ],
+      "package": "com.karaniotsteam.esp32"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": [
+            "peripheral",
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Allow IoTApp to connect to ESP32"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "58854346-3d40-405d-96ba-284e01afcbf3"
+      }
+    },
+    "owner": "karaniots-team"
   }
 }
